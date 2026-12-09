@@ -29,9 +29,9 @@ func main() {
 	case "logout":
 		err = app.RunLogout()
 	case "status":
-		fmt.Fprintln(os.Stderr, "status: not yet implemented")
+		err = app.RunStatus(ctx, args)
 	case "use":
-		fmt.Fprintln(os.Stderr, "use: not yet implemented")
+		err = app.RunUse(ctx, args)
 	case "fetch":
 		fmt.Fprintln(os.Stderr, "fetch: not yet implemented")
 	case "update":
