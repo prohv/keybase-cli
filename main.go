@@ -15,6 +15,12 @@ func main() {
 		os.Exit(1)
 	}
 
+	switch os.Args[1] {
+	case "-h", "--help", "help":
+		printUsage()
+		return
+	}
+
 	app, err := cli.NewDefaultApp()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "error: %v\n", err)
