@@ -33,7 +33,7 @@ func main() {
 	case "use":
 		err = app.RunUse(ctx, args)
 	case "fetch":
-		fmt.Fprintln(os.Stderr, "fetch: not yet implemented")
+		err = app.RunFetch(ctx, args)
 	case "update":
 		fmt.Fprintln(os.Stderr, "update: not yet implemented")
 	case "run":
