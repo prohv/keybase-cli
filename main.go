@@ -35,7 +35,7 @@ func main() {
 	case "fetch":
 		err = app.RunFetch(ctx, args)
 	case "update":
-		fmt.Fprintln(os.Stderr, "update: not yet implemented")
+		err = app.RunUpdate(ctx, args)
 	case "run":
 		fmt.Fprintln(os.Stderr, "run: not yet implemented")
 	default:
