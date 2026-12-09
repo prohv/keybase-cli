@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 
@@ -37,13 +38,17 @@ func main() {
 	case "update":
 		err = app.RunUpdate(ctx, args)
 	case "run":
-		fmt.Fprintln(os.Stderr, "run: not yet implemented")
+		err = app.RunExec(ctx, args)
 	default:
 		printUsage()
 		os.Exit(1)
 	}
 
 	if err != nil {
+		var exitErr *cli.ExitError
+		if errors.As(err, &exitErr) {
+			os.Exit(exitErr.Code)
+		}
 		fmt.Fprintf(os.Stderr, "error: %v\n", err)
 		os.Exit(1)
 	}
